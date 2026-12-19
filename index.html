@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="theme-color" content="#0e151f" />
+    <title>Sovereign • A game of power</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%23121924'/%3E%3Cpath fill='%23eac386' d='M2 7l9 7 5-11 5 11 9-7-5 17H7zm5 19h18v2H7z'/%3E%3C/svg%3E"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header>
+      <button class="brand" data-do="home" aria-label="Sovereign overview">
+        <svg viewBox="0 0 70 60" aria-hidden="true">
+          <defs>
+            <linearGradient id="brass" x2="0" y2="1">
+              <stop stop-color="#ffe4a8" />
+              <stop offset="1" stop-color="#b98641" />
+            </linearGradient>
+            <g id="wing">
+              <path
+                d="M31 20L21 11 1 4Q2 9 8 12L21 17 30 24ZM27 24l-8-5L4 14q3 5 9 7l8 2 6 5ZM25 28l-6-3-10-2q2 4 7 5l6 1 4 4ZM25 33l-6-3-6 1q4 3 9 3l5 3ZM26 37l-5-2-5 3 8-1-3 5 7-4Z"
+              />
+            </g>
+          </defs>
+          <g fill="url(#brass)">
+            <use href="#wing" />
+            <use href="#wing" transform="translate(70 0) scale(-1 1)" />
+            <path
+              d="M29 21q5-4 2-8l-5-1q2-4 9-3 5 1 4 7l4 5-8 3zM33 37l-8 10 5-1 1 5 3-10-1 11 2 5 2-5-1-11 3 10 1-5 5 1-8-10z"
+            />
+            <path
+              fill="#19222b"
+              stroke="#e5c187"
+              stroke-width="1.6"
+              d="M26 21l9 3 9-3q0 15-9 19-9-4-9-19Z"
+            />
+            <path d="M35 25l1.5 4h4l-3 2.5 1 4-3.5-2.4-3.5 2.4 1-4-3-2.5h4Z" />
+          </g>
+        </svg>
+        <span>Sovereign</span>
+      </button>
+      <div id="stats"></div>
+      <div id="time"></div>
+      <button class="square menu" data-do="settings" aria-label="Game menu"></button>
+    </header>
+    <div class="layout">
+      <nav id="nav"></nav>
+      <main id="stage">
+        <div id="board">
+          <canvas
+            id="map"
+            tabindex="0"
+            aria-label="World map. Drag to pan, scroll or pinch to zoom. Use search to find any country."
+          ></canvas>
+          <div id="tools"></div>
+          <div class="compass" aria-hidden="true"></div>
+          <div id="hover"></div>
+          <div class="mini">
+            <canvas id="mini" width="370" height="162" aria-label="Click to reposition map"></canvas>
+          </div>
+          <div class="zoom"></div>
+          <div id="legend"></div>
+        </div>
+        <div id="report" hidden></div>
+        <button id="ticker" data-do="news"></button>
+      </main>
+      <aside id="side">
+        <div id="panel"></div>
+        <div id="next"></div>
+      </aside>
+    </div>
+    <dialog id="modal"></dialog>
+    <div id="toast" role="status"></div>
+    <script src="atlas.js"></script>
+    <script src="network.js"></script>
+    <script src="game.js"></script>
+  </body>
+</html>
